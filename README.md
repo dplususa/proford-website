@@ -40,6 +40,7 @@ cd /var/www/proford-website
 git pull
 cp .env.example .env && nano .env        # set ADMIN_PASSWORD
 ss -tlnp | grep ':3070 ' || echo "3070 is free"
+mkdir -p data && chown 1000:1000 data     # the container runs as user 1000
 docker compose up -d --build
 curl -I http://127.0.0.1:3070/
 ```
