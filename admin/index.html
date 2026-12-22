@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website Manager | Proford Enterprise LLC</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form class="login-box" id="login-form">
+    <img src="/images/logo-mark.png" alt="" width="56" height="56">
+    <h1>Website Manager</h1>
+    <p>Proford Enterprise LLC</p>
+    <label>Username<input name="user" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Log in</button>
+    <p class="login-error" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="side-brand"><img src="/images/logo-mark.png" alt="" width="34" height="34"><span>Website Manager</span></div>
+    <nav id="tabs"></nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">Open website &#8599;</a>
+      <button type="button" id="logout" class="linkish">Log out</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="bar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu">&#9776;</button>
+      <h2 id="tab-title"></h2>
+      <span class="save-state" id="save-state"></span>
+      <button type="button" class="btn primary" id="save" disabled>Save changes</button>
+    </header>
+    <div class="panel" id="panel"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>

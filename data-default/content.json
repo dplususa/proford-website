@@ -1,0 +1,240 @@
+{
+  "seo": {
+    "title": "Proford Enterprise LLC | Cleaning, Pressure Washing, Epoxy Floors & Landscaping in South Florida",
+    "description": "Proford Enterprise LLC provides auto detailing, pressure cleaning, janitorial, residential and commercial cleaning, epoxy flooring and landscaping services from Pembroke Pines, FL. Over 20 years of experience. Free estimates.",
+    "shareImage": "/images/hero-estate.jpg"
+  },
+  "company": {
+    "nameBold": "Proford",
+    "nameLight": "Enterprise LLC",
+    "legalName": "Proford Enterprise LLC",
+    "logo": "/images/logo-mark.png",
+    "phones": [
+      "305-746-5711",
+      "954-825-3900"
+    ],
+    "email": "info@profordusa.com",
+    "website": "www.profordusa.com",
+    "addressLines": [
+      "7958 Pines Blvd, Unit #2122",
+      "Pembroke Pines, FL 33024"
+    ],
+    "footerBlurb": "Cleaning, pressure washing, epoxy flooring, auto detailing and landscaping for homes and businesses in South Florida."
+  },
+  "hero": {
+    "eyebrow": "Pembroke Pines · Broward · South Florida",
+    "title": "Cleaner properties.\nSharper first impressions.",
+    "lead": "From driveways and office floors to the car in your garage and the lawn out front, Proford Enterprise takes care of the work that keeps homes and businesses looking their best.",
+    "primaryButton": "Request a Free Estimate",
+    "secondaryButton": "View Our Services",
+    "image": "/images/hero-estate.jpg",
+    "facts": [
+      {
+        "value": "20+",
+        "label": "Years of hands-on experience"
+      },
+      {
+        "value": "{services}",
+        "label": "Service lines under one roof"
+      },
+      {
+        "value": "10%",
+        "label": "Off your first order"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "heading": "One dependable team for the whole property.",
+    "paragraphs": [
+      "Proford Enterprise LLC was built on a simple idea: property owners should not need six different contractors to keep a home or business in good shape. With more than 20 years of experience behind us, we bring cleaning, pressure washing, epoxy flooring, auto detailing and landscaping together under one name, one phone number and one standard of work.",
+      "We serve homeowners, property managers, offices, retail spaces and warehouses across South Florida. Every job starts with a walk-through and a clear written estimate, and finishes with a final inspection before we call it done. No surprises on the invoice, no corners cut where you can't see them."
+    ],
+    "checklist": [
+      "Trained, professional crews who show up on time",
+      "Commercial-grade equipment and surface-safe products",
+      "Flexible scheduling, including after-hours for businesses",
+      "One-time jobs or recurring service plans"
+    ],
+    "ceo": {
+      "name": "Ewonho Okon",
+      "title": "Chief Executive Officer",
+      "photo": "/images/ceo-ewonho-okon.jpg",
+      "bio": "Ewonho brings two decades of field experience to every service Proford offers. He knows the work from the ground up, from matching the right pressure and detergent to a surface, to preparing concrete properly before an epoxy coat goes down. That hands-on knowledge sets the standard his crews work to on every job.",
+      "quote": "We treat every property as if our own name is on the front door, because it is."
+    },
+    "values": [
+      {
+        "title": "Experience",
+        "text": "Over 20 years of practical know-how across cleaning, coatings and grounds care."
+      },
+      {
+        "title": "Accountability",
+        "text": "A single point of contact who owns your project from estimate to final walk-through."
+      },
+      {
+        "title": "Attention to Detail",
+        "text": "Edges, corners and finishing touches get the same care as the main surfaces."
+      },
+      {
+        "title": "Fair Pricing",
+        "text": "Free, written estimates and honest pricing with no hidden fees."
+      }
+    ]
+  },
+  "band": {
+    "quote": "Quality you can see. Service you can count on.",
+    "sub": "Residential · Commercial · Industrial",
+    "image": "/images/epoxy-floor.jpg"
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "heading": "What we do, and how we do it.",
+    "intro": "Six specialties, one crew you can trust. Pick a single service or bundle several into a maintenance plan for your property.",
+    "items": [
+      {
+        "title": "Auto Detailing & Cleaning",
+        "image": "/images/auto-detailing.jpg",
+        "imageAlt": "Technician machine-polishing a car's paintwork",
+        "summary": "Hand wash, clay bar, machine polish and protective wax outside; vacuuming, steam cleaning and conditioning inside. We come to your home or office.",
+        "details": "Keep your vehicle looking showroom-fresh without leaving your driveway. We bring the equipment, water-safe products and know-how to clean, correct and protect cars, trucks, SUVs and small fleets.",
+        "includes": [
+          "Exterior hand wash, wheel and tire cleaning",
+          "Clay bar decontamination and machine polishing",
+          "Wax or sealant for lasting shine and protection",
+          "Interior vacuuming, steam cleaning and shampooing",
+          "Leather cleaning and conditioning, glass and trim care",
+          "Mobile service at your home or workplace, plus fleet plans"
+        ],
+        "visible": true
+      },
+      {
+        "title": "Pressure Cleaning",
+        "image": "/images/pressure-cleaning.jpg",
+        "imageAlt": "Worker pressure washing the siding of a house",
+        "summary": "Driveways, pavers, pool decks, roofs, walls and storefronts. We set pressure and cleaning solution to the surface so grime, mold and stains come off without damage.",
+        "details": "South Florida heat and rain leave mold, mildew, algae and dirt on just about every outdoor surface. Our pressure and soft-wash cleaning brings them back to life safely.",
+        "includes": [
+          "Driveways, sidewalks and paver patios",
+          "Pool decks, screen enclosures and lanais",
+          "Roofs and exterior walls (soft wash where needed)",
+          "Fences, gutters and outdoor furniture",
+          "Storefronts, parking areas and dumpster pads",
+          "Paver re-sanding and sealing on request"
+        ],
+        "visible": true,
+        "imagePosition": "center 35%"
+      },
+      {
+        "title": "Janitorial Cleaning",
+        "image": "/images/janitorial.jpg",
+        "imageAlt": "Uniformed cleaning crew mopping floors and wiping windows",
+        "summary": "Scheduled janitorial care for offices, clinics, schools and retail. Restrooms, break rooms, trash removal, floor care and disinfection, on a schedule that suits your hours.",
+        "details": "A clean workplace keeps staff healthy and leaves a good impression on every visitor. We build a cleaning schedule around your hours, daily, weekly or anything in between.",
+        "includes": [
+          "Offices, medical clinics, schools and retail spaces",
+          "Restroom cleaning, sanitizing and restocking",
+          "Break rooms, kitchens and common areas",
+          "Trash and recycling removal",
+          "Floor care: vacuuming, mopping, stripping and waxing",
+          "After-hours and weekend service available"
+        ],
+        "visible": true
+      },
+      {
+        "title": "Residential & Commercial Cleaning",
+        "image": "/images/residential-commercial.jpg",
+        "imageAlt": "Cleaning team with vacuum and mop in a bright living room",
+        "summary": "Routine and deep cleaning, move-in and move-out, post-construction clean-up and turnover cleaning for rentals. Detailed checklists so nothing gets missed.",
+        "details": "Whether it is a family home, a rental unit or a business space, our crews follow a detailed checklist so every room gets the same attention.",
+        "includes": [
+          "Routine weekly, bi-weekly or monthly cleaning",
+          "Deep cleaning of kitchens, bathrooms and living areas",
+          "Move-in and move-out cleaning",
+          "Post-construction and renovation clean-up",
+          "Short-term rental and Airbnb turnovers",
+          "Window, baseboard and appliance detailing"
+        ],
+        "visible": true
+      },
+      {
+        "title": "Epoxy Flooring",
+        "image": "/images/epoxy-floor.jpg",
+        "imageAlt": "Glossy white epoxy floor in a large industrial building",
+        "summary": "Durable, easy-to-clean epoxy systems for garages, warehouses, showrooms and shops. Proper surface prep, solid and flake finishes, and a long-lasting topcoat.",
+        "details": "Epoxy turns plain concrete into a tough, glossy floor that resists stains, chemicals and wear, and it is easy to keep clean.",
+        "includes": [
+          "Garage floors for homes and condos",
+          "Warehouses, workshops and industrial spaces",
+          "Showrooms, retail and commercial kitchens",
+          "Concrete grinding, crack repair and surface prep",
+          "Solid colour, decorative flake and metallic finishes",
+          "Clear protective topcoat with slip-resistant options"
+        ],
+        "visible": true
+      },
+      {
+        "title": "Landscaping Services",
+        "image": "/images/landscaping.jpg",
+        "imageAlt": "Home with neatly maintained lawn, shrubs and flower beds",
+        "summary": "Lawn maintenance, hedge and shrub trimming, mulching, planting and seasonal clean-ups. We keep your grounds tidy, healthy and ready to impress.",
+        "details": "A well-kept yard boosts curb appeal and property value. We handle the regular care and the bigger projects so your grounds always look their best.",
+        "includes": [
+          "Lawn mowing, edging and blowing",
+          "Hedge, shrub and small tree trimming",
+          "Mulching, flower beds and new plantings",
+          "Weed control and seasonal clean-ups",
+          "Sod installation and yard refresh projects",
+          "Residential and commercial maintenance plans"
+        ],
+        "visible": true
+      }
+    ]
+  },
+  "process": {
+    "heading": "How it works",
+    "steps": [
+      {
+        "title": "Reach out",
+        "text": "Call, email or send the form below with a few details about the job."
+      },
+      {
+        "title": "Free estimate",
+        "text": "We visit or review photos, then send a clear written quote."
+      },
+      {
+        "title": "We get to work",
+        "text": "Our crew arrives on schedule with everything needed to do it right."
+      },
+      {
+        "title": "Final walk-through",
+        "text": "We check the results with you before the job is closed out."
+      }
+    ]
+  },
+  "offer": {
+    "show": true,
+    "eyebrow": "New customers",
+    "heading": "Save 10% on your first order.",
+    "text": "Mention this offer when you request your free estimate.",
+    "button": "Get My Free Estimate",
+    "image": "/images/landscaping.jpg"
+  },
+  "contact": {
+    "eyebrow": "Contact Us",
+    "heading": "Let's talk about your property.",
+    "text": "Tell us what you need and we will get back to you promptly with a free estimate.",
+    "formHeading": "Request a free estimate",
+    "formEmail": "info@profordusa.com",
+    "otherOption": "Multiple services / Not sure",
+    "successMessage": "Thank you! Your request has been sent. We will be in touch shortly.",
+    "note": "We only use your details to respond to your request.",
+    "showMap": true,
+    "mapAddress": "7958 Pines Blvd, Pembroke Pines, FL 33024"
+  },
+  "footer": {
+    "creditText": "Designed & developed by",
+    "creditName": "Spark Plug",
+    "creditUrl": "https://www.sparkplug.one"
+  }
+}

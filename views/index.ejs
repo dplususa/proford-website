@@ -1,0 +1,329 @@
+<%
+  const c = content, co = c.company;
+  const tel = p => 'tel:+1' + String(p).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  const services = c.services.items.filter(s => s.visible !== false);
+  const count = String(services.length);
+  const fact = v => String(v).replace('{services}', count);
+  const site = 'https://' + String(co.website || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const num = i => String(i + 1).padStart(2, '0');
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= c.seo.title %></title>
+  <meta name="description" content="<%= c.seo.description %>">
+  <link rel="canonical" href="<%= site %>/">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta property="og:title" content="<%= co.legalName %>">
+  <meta property="og:description" content="<%= c.seo.description %>">
+  <meta property="og:image" content="<%= site + c.seo.shareImage %>">
+  <meta property="og:url" content="<%= site %>/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=<%= version %>">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><%= co.addressLines.join(', ') %></span>
+      <span class="topbar-links">
+        <% co.phones.forEach(p => { %><a href="<%= tel(p) %>"><%= p %></a>
+        <% }) %><a href="mailto:<%= co.email %>"><%= co.email %></a>
+      </span>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Main">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="<%= co.legalName %> home">
+        <img src="<%= co.logo %>" alt="" width="44" height="44">
+        <span class="brand-text"><%= co.nameBold %> <em><%= co.nameLight %></em></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li class="nav-cta"><a href="#contact" class="btn btn-primary btn-sm">Free Estimate</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero parallax" id="home">
+  <div class="parallax-bg" data-speed="0.35">
+    <img src="<%= c.hero.image %>" alt="" fetchpriority="high">
+  </div>
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <p class="eyebrow"><%= c.hero.eyebrow %></p>
+    <h1><%- String(c.hero.title).split('\n').map(l => esc(l)).join('<br>') %></h1>
+    <p class="lead"><%= c.hero.lead %></p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary"><%= c.hero.primaryButton %></a>
+      <a href="#services" class="btn btn-ghost"><%= c.hero.secondaryButton %></a>
+    </div>
+    <% if (c.hero.facts.length) { %>
+    <ul class="hero-facts">
+      <% c.hero.facts.forEach(f => { %><li><strong><%= fact(f.value) %></strong><span><%= f.label %></span></li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow eyebrow-dark"><%= c.about.eyebrow %></p>
+      <h2><%= c.about.heading %></h2>
+      <% c.about.paragraphs.forEach(p => { %><p><%= p %></p>
+      <% }) %>
+      <% if (c.about.checklist.length) { %>
+      <ul class="checklist">
+        <% c.about.checklist.forEach(i => { %><li><%= i %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+    </div>
+
+    <figure class="ceo-card reveal">
+      <div class="ceo-photo">
+        <img src="<%= c.about.ceo.photo %>" alt="<%= c.about.ceo.name %>, <%= c.about.ceo.title %> of <%= co.legalName %>" width="900" height="900" loading="lazy">
+      </div>
+      <figcaption>
+        <h3><%= c.about.ceo.name %></h3>
+        <p class="ceo-title"><%= c.about.ceo.title %></p>
+        <p><%= c.about.ceo.bio %></p>
+        <% if (c.about.ceo.quote) { %><blockquote>&ldquo;<%= c.about.ceo.quote %>&rdquo;</blockquote><% } %>
+      </figcaption>
+    </figure>
+  </div>
+
+  <% if (c.about.values.length) { %>
+  <div class="container values reveal">
+    <% c.about.values.forEach(v => { %>
+    <div class="value">
+      <h4><%= v.title %></h4>
+      <p><%= v.text %></p>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+</section>
+
+<section class="band parallax" aria-label="Our promise">
+  <div class="parallax-bg" data-speed="0.3">
+    <img src="<%= c.band.image %>" alt="" loading="lazy">
+  </div>
+  <div class="band-shade"></div>
+  <div class="container band-content reveal">
+    <p class="band-quote"><%= c.band.quote %></p>
+    <p class="band-sub"><%= c.band.sub %></p>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow eyebrow-dark"><%= c.services.eyebrow %></p>
+      <h2><%= c.services.heading %></h2>
+      <p><%= c.services.intro %></p>
+    </div>
+
+    <div class="service-grid">
+      <% services.forEach((s, i) => { %>
+      <article class="service-card reveal">
+        <div class="service-img"><img src="<%= s.image %>" alt="<%= s.imageAlt || s.title %>" loading="lazy"<% if (s.imagePosition) { %> style="object-position:<%= s.imagePosition %>"<% } %>></div>
+        <div class="service-body">
+          <span class="service-num"><%= num(i) %></span>
+          <h3><%= s.title %></h3>
+          <p><%= s.summary %></p>
+          <div class="service-more" hidden>
+            <% if (s.details) { %><p><%= s.details %></p><% } %>
+            <% if (s.includes && s.includes.length) { %><ul class="checklist"><% s.includes.forEach(x => { %><li><%= x %></li><% }) %></ul><% } %>
+          </div>
+          <div class="service-actions">
+            <button type="button" class="link-more">Read more</button>
+            <a href="#contact" class="btn btn-primary btn-sm quote-btn" data-service="<%= s.title %>">Get a Free Quote</a>
+          </div>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+
+    <% if (c.process.steps.length) { %>
+    <div class="process reveal">
+      <h3><%= c.process.heading %></h3>
+      <ol>
+        <% c.process.steps.forEach(st => { %><li><strong><%= st.title %></strong><span><%= st.text %></span></li>
+        <% }) %>
+      </ol>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<% if (c.offer.show) { %>
+<section class="band band-cta parallax" aria-label="Special offer">
+  <div class="parallax-bg" data-speed="0.3">
+    <img src="<%= c.offer.image %>" alt="" loading="lazy">
+  </div>
+  <div class="band-shade band-shade-strong"></div>
+  <div class="container cta-content reveal">
+    <div>
+      <p class="eyebrow"><%= c.offer.eyebrow %></p>
+      <h2><%= c.offer.heading %></h2>
+      <p><%= c.offer.text %></p>
+    </div>
+    <a href="#contact" class="btn btn-accent"><%= c.offer.button %></a>
+  </div>
+</section>
+<% } %>
+
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <p class="eyebrow eyebrow-dark"><%= c.contact.eyebrow %></p>
+      <h2><%= c.contact.heading %></h2>
+      <p><%= c.contact.text %></p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="ci-label">Phone</span>
+          <%- co.phones.map(p => '<a href="' + esc(tel(p)) + '">' + esc(p) + '</a>').join('<br>') %>
+        </li>
+        <li>
+          <span class="ci-label">Email</span>
+          <a href="mailto:<%= co.email %>"><%= co.email %></a>
+        </li>
+        <li>
+          <span class="ci-label">Office</span>
+          <address><%= co.legalName %><% co.addressLines.forEach(l => { %><br><%= l %><% }) %></address>
+        </li>
+        <li>
+          <span class="ci-label">Website</span>
+          <a href="<%= site %>"><%= co.website %></a>
+        </li>
+      </ul>
+
+      <% if (c.contact.showMap) { %>
+      <div class="map">
+        <iframe title="Map to <%= co.legalName %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=<%= encodeURIComponent(c.contact.mapAddress) %>&amp;output=embed"></iframe>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="contact-form-wrap reveal">
+      <form class="contact-form" id="contact-form" action="/api/contact" method="POST" novalidate
+        data-email="<%= c.contact.formEmail %>" data-success="<%= c.contact.successMessage %>"
+        data-fail="Sorry, the message could not be sent. Please call <%= co.phones.join(' or ') %>, or email <%= co.email %>.">
+        <h3><%= c.contact.formHeading %></h3>
+        <input type="hidden" name="_subject" value="New estimate request from <%= co.website %>">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="service">Service needed</label>
+          <select id="service" name="service">
+            <option value="">Select a service</option>
+            <% services.forEach(s => { %><option><%= s.title %></option>
+            <% }) %><% if (c.contact.otherOption) { %><option><%= c.contact.otherOption %></option><% } %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">How can we help? *</label>
+          <textarea id="message" name="message" rows="5" required maxlength="5000" placeholder="Property type, address or area, size, preferred dates..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Request</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note"><%= c.contact.note %></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="modal" id="service-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+    <div class="modal-img"><img src="" alt=""></div>
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <div class="modal-content"></div>
+      <a href="#contact" class="btn btn-primary quote-btn" id="modal-quote">Get a Free Quote</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand brand-light">
+        <img src="<%= co.logo %>" alt="" width="40" height="40">
+        <span class="brand-text"><%= co.nameBold %> <em><%= co.nameLight %></em></span>
+      </a>
+      <p><%= co.footerBlurb %></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <% services.forEach(s => { %><li><%= s.title %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <ul>
+        <% co.phones.forEach(p => { %><li><a href="<%= tel(p) %>"><%= p %></a></li>
+        <% }) %>
+        <li><a href="mailto:<%= co.email %>"><%= co.email %></a></li>
+        <li><%- co.addressLines.map(esc).join('<br>') %></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="year"><%= new Date().getFullYear() %></span> <%= co.legalName %>. All rights reserved.</span>
+    <% if (c.footer.creditName) { %><span class="credit"><%= c.footer.creditText %> <a href="<%= c.footer.creditUrl %>" target="_blank" rel="noopener"><%= c.footer.creditName %></a></span><% } %>
+    <a href="#top" class="to-top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<script src="/js/main.js?v=<%= version %>"></script>
+</body>
+</html>

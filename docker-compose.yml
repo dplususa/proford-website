@@ -1,0 +1,15 @@
+services:
+  proford:
+    build: .
+    container_name: proford-website
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATA_DIR: /app/data
+      ADMIN_USER: ${ADMIN_USER:-info@profordusa.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    # Only reachable from the VPS itself; Nginx forwards profordusa.com to it.
+    ports:
+      - "127.0.0.1:${PROFORD_PORT:-3070}:3000"
+    volumes:
+      - ./data:/app/data

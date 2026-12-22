@@ -2,17 +2,12 @@
 (function () {
   'use strict';
 
-  // ---- Where contact-form messages are delivered ----
-  // To send to a different inbox (e.g. a Gmail address), change this one value
-  // AND the action="" on the <form> in index.html.
-  var FORM_EMAIL = 'info@profordusa.com';
 
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav-toggle');
   var menu = document.getElementById('nav-menu');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---- Sticky header style ----
   function onScrollHeader() {
@@ -134,10 +129,13 @@
     });
   });
 
-  // ---- Contact form (FormSubmit, no backend needed) ----
+  // ---- Contact form ----
+  // Each request is saved in the admin panel (/api/contact) and emailed through
+  // FormSubmit to the address set in Admin > Contact & Form.
   var form = document.getElementById('contact-form');
   var status = form.querySelector('.form-status');
   var button = form.querySelector('button[type="submit"]');
+  var FORM_EMAIL = form.getAttribute('data-email');
 
   function setStatus(msg, type) {
     status.textContent = msg;
@@ -155,6 +153,27 @@
     return ok;
   }
 
+  function saveLead() {
+    var lead = {
+      name: form.name.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(),
+      service: form.service.value, message: form.message.value.trim(), _honey: form.querySelector('.hp').value
+    };
+    return fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead)
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+
+  function sendEmail() {
+    if (!FORM_EMAIL) return Promise.resolve(false);
+    var data = new FormData(form);
+    data.append('_replyto', form.querySelector('#email').value.trim());
+    return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(FORM_EMAIL), {
+      method: 'POST', headers: { 'Accept': 'application/json' }, body: data
+    })
+      .then(function (res) { return res.json().then(function (j) { return res.ok && (j.success === true || j.success === 'true'); }); })
+      .catch(function () { return false; });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate()) {
@@ -163,33 +182,19 @@
     }
     if (form.querySelector('.hp').value) return; // spam bot
 
-    var data = new FormData(form);
-    data.append('_replyto', form.querySelector('#email').value.trim());
-
     button.disabled = true;
     button.textContent = 'Sending...';
     setStatus('');
 
-    fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: data
-    })
-      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, body: j }; }); })
-      .then(function (r) {
-        if (r.ok && (r.body.success === true || r.body.success === 'true')) {
-          form.reset();
-          setStatus('Thank you! Your request has been sent. We will be in touch shortly.', 'ok');
-        } else {
-          throw new Error(r.body && r.body.message ? r.body.message : 'Send failed');
-        }
-      })
-      .catch(function () {
-        setStatus('Sorry, the message could not be sent. Please call 305-746-5711 or 954-825-3900, or email ' + FORM_EMAIL + '.', 'err');
-      })
-      .then(function () {
-        button.disabled = false;
-        button.textContent = 'Send Request';
-      });
+    Promise.all([saveLead(), sendEmail()]).then(function (r) {
+      if (r[0] || r[1]) {
+        form.reset();
+        setStatus(form.getAttribute('data-success'), 'ok');
+      } else {
+        setStatus(form.getAttribute('data-fail'), 'err');
+      }
+      button.disabled = false;
+      button.textContent = 'Send Request';
+    });
   });
 })();
